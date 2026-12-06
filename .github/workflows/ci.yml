@@ -25,9 +25,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The newest gcc on the runner (-std=c23 needs gcc 14+).
+        # Ubuntu's default gcc predates -std=c23; gcc-14 is the first that takes it.
         include:
-          - { compiler: gcc-16, install: gcc-16 }
+          - { compiler: gcc-14, install: gcc-14 }
           - { compiler: clang, install: clang }
     env:
       # A shared runner is not the target machine, and its CPU advertises
@@ -56,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { compiler: g++-16, install: g++-16, stdlib: '' }
+          - { compiler: g++-14, install: g++-14, stdlib: '' }
     env:
       ARCH: -march=x86-64-v2
     name: cpp (${{ matrix.compiler }})

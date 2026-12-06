@@ -42,12 +42,12 @@ Run from the implementation's directory; these are exactly what `ci.yml` runs.
 Toolchains, most newer than a distro default:
 - C needs gcc 14+ (`-std=c23`) or clang. C++ needs `-std=c++23` with `std::expected`,
   `std::jthread` and `std::atomic_ref`. The runner's clang has no standard library
-  with all three, so CI builds C++ with g++-14 only; the clang C++ build
+  with all three, so CI builds C++ with g++-16 only; the clang C++ build
   (`make CXX=clang++`) is measured locally with a newer clang. `make
   STDLIB=-stdlib=libc++` selects libc++.
 - Rust >= 1.85 (edition 2024), std only, zero dependencies by design. Go 1.27
   (`go/go.mod`). Node >= 24 (CI: 26). Python >= 3.14 (CI: 3.15), no runtime
-  dependencies. .NET 10 (`net10.0`, solution in the new `Rubik2x2.slnx` format).
+  dependencies. .NET 11 (`net11.0`, solution in the new `Rubik2x2.slnx` format).
 - `asm` is assembled with GNU `as`; `gcc` is only the linker driver, the C compiler
   is used solely for the test harness.
 - `ARCH` defaults to `-march=native` in the C and C++ makefiles. CI overrides it with

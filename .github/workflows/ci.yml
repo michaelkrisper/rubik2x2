@@ -25,9 +25,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Ubuntu's default gcc predates -std=c23; gcc-14 is the first that takes it.
+        # The newest gcc on the runner (-std=c23 needs gcc 14+).
         include:
-          - { compiler: gcc-14, install: gcc-14 }
+          - { compiler: gcc-16, install: gcc-16 }
           - { compiler: clang, install: clang }
     env:
       # A shared runner is not the target machine, and its CPU advertises
@@ -56,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { compiler: g++-14, install: g++-14, stdlib: '' }
+          - { compiler: g++-16, install: g++-16, stdlib: '' }
     env:
       ARCH: -march=x86-64-v2
     name: cpp (${{ matrix.compiler }})
@@ -104,7 +104,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
-        with: { dotnet-version: "10.0.x" }
+        with: { dotnet-version: "11.0.x" }
       - run: dotnet build -c Release
       - run: dotnet test -c Release
       - run: dotnet publish -c Release -o publish

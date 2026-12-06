@@ -1,6 +1,6 @@
 # rubik2x2 — C#
 
-An optimal solver for the 2x2x2 Rubik's Cube (Pocket Cube) on .NET 10, following
+An optimal solver for the 2x2x2 Rubik's Cube (Pocket Cube) on .NET 11, following
 [`SPEC.md`](../SPEC.md): the same three algorithms, the same state model, the same
 benchmark protocol as every other implementation in this repository.
 

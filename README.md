@@ -16,7 +16,7 @@ Every solver here returns a *shortest* solution, never merely a working one.
 | [`asm/`](asm/) | x86-64 | hand-written, GNU as, pthreads |
 | [`c/`](c/) | C23 | gcc, pthreads |
 | [`cpp/`](cpp/) | C++23 | g++, `std::jthread` |
-| [`csharp/`](csharp/) | .NET 10 | threads around a `Barrier` |
+| [`csharp/`](csharp/) | .NET 11 | threads around a `Barrier` |
 | [`go/`](go/) | Go 1.27 | goroutines |
 | [`javascript/`](javascript/) | Node 24+ | `worker_threads` |
 | [`python/`](python/) | Python 3.14+ | reference implementation, numpy |

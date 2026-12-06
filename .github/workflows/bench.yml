@@ -21,20 +21,20 @@ jobs:
       - name: Toolchains
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-14 g++-14 time
+          sudo apt-get install -y gcc-16 g++-16 time
           mkdir -p "$HOME/bin"
-          ln -s "$(command -v gcc-14)" "$HOME/bin/gcc"
-          ln -s "$(command -v g++-14)" "$HOME/bin/g++"
+          ln -s "$(command -v gcc-16)" "$HOME/bin/gcc"
+          ln -s "$(command -v g++-16)" "$HOME/bin/g++"
           echo "$HOME/bin" >> "$GITHUB_PATH"
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-go@v7
         with: { go-version: "stable" }
       - uses: actions/setup-dotnet@v6
-        with: { dotnet-version: "10.0.x" }
+        with: { dotnet-version: "11.0.x" }
       - uses: actions/setup-node@v7
-        with: { node-version: "24" }
+        with: { node-version: "26" }
       - uses: actions/setup-python@v7
-        with: { python-version: "3.14" }
+        with: { python-version: "3.15" }
 
       - name: Python venv (the harness runs python via python/.venv)
         # numpy is the measured configuration -- see SPEC.md section 7.

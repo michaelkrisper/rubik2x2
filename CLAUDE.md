@@ -42,7 +42,7 @@ Run from the implementation's directory; these are exactly what `ci.yml` runs.
 Toolchains, most newer than a distro default:
 - C needs gcc 14+ (`-std=c23`) or clang. C++ needs `-std=c++23` with `std::expected`,
   `std::jthread` and `std::atomic_ref`. The runner's clang has no standard library
-  with all three, so CI builds C++ with g++-14 only; the clang C++ build
+  with all three, so CI builds C++ with g++-16 only; the clang C++ build
   (`make CXX=clang++`) is measured locally with a newer clang. `make
   STDLIB=-stdlib=libc++` selects libc++.
 - Rust >= 1.85 (edition 2024), std only, zero dependencies by design. Go 1.27

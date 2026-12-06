@@ -47,7 +47,7 @@ Toolchains, most newer than a distro default:
   STDLIB=-stdlib=libc++` selects libc++.
 - Rust >= 1.85 (edition 2024), std only, zero dependencies by design. Go 1.27
   (`go/go.mod`). Node >= 24 (CI: 26). Python >= 3.14 (CI: 3.15), no runtime
-  dependencies. .NET 10 (`net10.0`, solution in the new `Rubik2x2.slnx` format).
+  dependencies. .NET 11 (`net11.0`, solution in the new `Rubik2x2.slnx` format).
 - `asm` is assembled with GNU `as`; `gcc` is only the linker driver, the C compiler
   is used solely for the test harness.
 - `ARCH` defaults to `-march=native` in the C and C++ makefiles. CI overrides it with
